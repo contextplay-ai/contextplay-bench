@@ -14,7 +14,7 @@ Each driver starts independent state, and the launcher runs them sequentially. S
 
 The fixtures use synthetic input and local services. Publish actual measured samples and observations with their provenance. Production capacity, high availability and service objectives require representative load, deployment topology and a separate qualification run.
 
-For underlying probe details, see the core revision guides for the [collector](https://github.com/contextplay-ai/contextplay/blob/d0691259f0902256cb5446f344d4e184d618721f/docs/collector-load.md), [worker queue](https://github.com/contextplay-ai/contextplay/blob/d0691259f0902256cb5446f344d4e184d618721f/docs/autoscaling-tests.md) and [placement](https://github.com/contextplay-ai/contextplay/blob/d0691259f0902256cb5446f344d4e184d618721f/docs/placement-load.md).
+For underlying probe details, see the core revision guides for the [collector](https://github.com/contextplay-ai/contextplay/blob/6a8aa809229f64531c3f832197d6ed4e62192f41/docs/collector-load.md), [worker queue](https://github.com/contextplay-ai/contextplay/blob/6a8aa809229f64531c3f832197d6ed4e62192f41/docs/autoscaling-tests.md) and [placement](https://github.com/contextplay-ai/contextplay/blob/6a8aa809229f64531c3f832197d6ed4e62192f41/docs/placement-load.md).
 
 ## Verify the archive reader
 

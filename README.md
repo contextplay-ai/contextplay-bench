@@ -1,6 +1,6 @@
 # ContextPlay benchmarks
 
-Run the [ContextPlay](https://github.com/contextplay-ai/contextplay/tree/d0691259f0902256cb5446f344d4e184d618721f) synthetic load and recovery probes against one pinned core commit. This repository builds the core from that snapshot and invokes its existing drivers. The report keeps their raw measurements and records the source archive, locked dependencies and executable digests.
+Run the [ContextPlay](https://github.com/contextplay-ai/contextplay/tree/6a8aa809229f64531c3f832197d6ed4e62192f41) synthetic load and recovery probes against one pinned core commit. This repository builds the core from that snapshot and invokes its existing drivers. The report keeps their raw measurements and records the source archive, locked dependencies and executable digests.
 
 | Workload | What it exercises |
 | --- | --- |
@@ -30,7 +30,7 @@ python3 bench.py collector --source-archive /path/to/contextplay.zip \
 If the core repository is private, use an existing authorized checkout. This creates the ZIP from the reviewed commit with Git. The benchmark launcher receives only the local ZIP and its checksum.
 
 ```sh
-CORE_SHA='d0691259f0902256cb5446f344d4e184d618721f'
+CORE_SHA='6a8aa809229f64531c3f832197d6ed4e62192f41'
 CORE_CHECKOUT=/path/to/contextplay
 CORE_ARCHIVE=/tmp/contextplay-core.zip
 git -C "$CORE_CHECKOUT" archive --format=zip --prefix=contextplay/ \
@@ -41,3 +41,7 @@ python3 bench.py all --smoke --source-archive "$CORE_ARCHIVE" \
 ```
 
 See the [measurement notes](METHODOLOGY.md) for what the metrics include and how to compare runs.
+
+## License
+
+[Apache License 2.0](LICENSE) · [Notices](NOTICE)
