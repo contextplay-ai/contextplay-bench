@@ -8,6 +8,10 @@ Run the [ContextPlay](https://github.com/contextplay-ai/contextplay/tree/6a8aa80
 | `queue` | Worker scaling through warm-up, burst and steady admission, followed by receipt and charge reconciliation. |
 | `placement` | Loss of the source processes, an operator-controlled handoff and recovery of an ambiguous capture receipt. |
 
+## Continuous integration
+
+The required check validates the archive reader and runs all three smoke probes against the pinned core with disposable PostgreSQL clusters. Runner timing varies. Use a dedicated machine for performance comparisons.
+
 ## Run locally
 
 Use a macOS or Linux host as an unprivileged user. Install Python 3.11 or later, uv, Rust 1.89 or later with a C toolchain, Node.js 24 or later, and PostgreSQL 15 or later with `initdb`, `pg_ctl` and `psql` on `PATH`. Allow disk space for a clean build. Source and lockfile dependency retrieval may use the network. Each driver runs against private Unix sockets and loopback services, with disposable state and freshly generated fixture credentials.
@@ -17,6 +21,8 @@ python3 bench.py --check-source
 python3 bench.py all --smoke --output /tmp/contextplay-smoke.json
 python3 bench.py all --output /tmp/contextplay-run.json
 ```
+
+If Python cannot verify the certificate for the download, configure its trusted CA bundle with `SSL_CERT_FILE` or use the verified local archive instructions below. Keep TLS verification enabled.
 
 The smoke command uses shorter schedules and a debug build. The measured run uses release mode. Select a single workload to run it separately. Without `--output` the command writes JSON to stdout and progress to stderr. A failed build, driver assertion or provenance check exits with an error. Review the failure before attempting another measurement.
 
