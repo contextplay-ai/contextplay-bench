@@ -1,4 +1,15 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/lockup-reverse.svg">
+    <img src="brand/lockup.svg" width="248" alt="ContextPlay">
+  </picture>
+</p>
+
 # ContextPlay benchmarks
+
+**How does a context release behave under load?** Measure collection, queueing and recovery while synthetic workflows run. Compare changes against a fixed source revision.
+
+[Core](https://github.com/contextplay-ai/contextplay) · [Documentation](https://contextplay-ai.github.io/contextplay/docs/) · [Examples](https://github.com/contextplay-ai/contextplay-examples)
 
 Run the [ContextPlay](https://github.com/contextplay-ai/contextplay/tree/6a8aa809229f64531c3f832197d6ed4e62192f41) synthetic load and recovery probes against one pinned core commit. This repository builds the core from that snapshot and invokes its existing drivers. The report keeps their raw measurements and records the source archive, locked dependencies and executable digests.
 
