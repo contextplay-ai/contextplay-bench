@@ -4,7 +4,7 @@
 
 - **Collector.** Compare scheduled, offered, skipped, accepted and busy requests within each load phase. Compare same-tenant and quiet-tenant read latency independently. Report accepted throughput alongside p95 and p99 latency and sample counts. Startup and drain time differ from steady-phase timings.
 - **Queue.** Compare first-claim waits from durable admission and claim timestamps. Interpret the burst alongside the deliberate project-row barrier. Read the completed throughput, observed lease counts and worker pool samples separately. The probe checks completed job and receipt counts and exact admission replay.
-- **Placement.** Compare source loss to the first verified resolution and retain the configured frozen hold in the measurement. Compare the moving and unmoved tenants separately. The driver supplies one known ambiguous receipt through a loopback relay and checks that retry resolves to the committed result. Both cells share one database and object volume.
+- **Placement.** Compare source loss to the first verified resolution and retain the configured frozen hold in the measurement. Compare the moving and unmoved tenants separately. The relay witnesses one committed capture before warm traffic and holds its reply through source loss. The driver verifies the recovered release before switching moving-tenant traffic, then checks that retry returns the committed receipt. Both cells share one database and object volume.
 
 ## Comparing runs
 
@@ -14,7 +14,7 @@ Each driver starts independent state, and the launcher runs them sequentially. S
 
 The fixtures use synthetic input and local services. Publish actual measured samples and observations with their provenance. Production capacity, high availability and service objectives require representative load, deployment topology and a separate qualification run.
 
-For underlying probe details, see the core revision guides for the [collector](https://github.com/contextplay-ai/contextplay/blob/6a8aa809229f64531c3f832197d6ed4e62192f41/docs/collector-load.md), [worker queue](https://github.com/contextplay-ai/contextplay/blob/6a8aa809229f64531c3f832197d6ed4e62192f41/docs/autoscaling-tests.md) and [placement](https://github.com/contextplay-ai/contextplay/blob/6a8aa809229f64531c3f832197d6ed4e62192f41/docs/placement-load.md).
+For underlying probe details, see the companion handbook guides for the [collector](https://github.com/contextplay-ai/contextplay-docs/blob/e0a90734a911beb3f30c5458f1b250149c99cfff/collector-load.md), [worker queue](https://github.com/contextplay-ai/contextplay-docs/blob/e0a90734a911beb3f30c5458f1b250149c99cfff/autoscaling-tests.md) and [placement](https://github.com/contextplay-ai/contextplay-docs/blob/e0a90734a911beb3f30c5458f1b250149c99cfff/placement-load.md).
 
 ## Verify the archive reader
 
