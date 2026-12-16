@@ -11,7 +11,7 @@
 
 [Core](https://github.com/contextplay-ai/contextplay) · [Documentation](https://contextplay-ai.github.io/contextplay/docs/) · [Examples](https://github.com/contextplay-ai/contextplay-examples)
 
-Run the [ContextPlay](https://github.com/contextplay-ai/contextplay/tree/6a8aa809229f64531c3f832197d6ed4e62192f41) synthetic load and recovery probes against one pinned core commit. This repository builds the core from that snapshot and invokes its existing drivers. The report keeps their raw measurements and records the source archive, locked dependencies and executable digests.
+Run the [ContextPlay](https://github.com/contextplay-ai/contextplay/tree/9517f0076fe432a6136ee3d6f49df9649d8fa39e) synthetic load and recovery probes against one pinned core commit. This repository builds the core from that snapshot and invokes its existing drivers. The report keeps their raw measurements and records the source archive, locked dependencies and executable digests.
 
 | Workload | What it exercises |
 | --- | --- |
@@ -47,7 +47,7 @@ python3 bench.py collector --source-archive /path/to/contextplay.zip \
 If the core repository is private, use an existing authorized checkout. This creates the ZIP from the reviewed commit with Git. The benchmark launcher receives only the local ZIP and its checksum.
 
 ```sh
-CORE_SHA='6a8aa809229f64531c3f832197d6ed4e62192f41'
+CORE_SHA='9517f0076fe432a6136ee3d6f49df9649d8fa39e'
 CORE_CHECKOUT=/path/to/contextplay
 CORE_ARCHIVE=/tmp/contextplay-core.zip
 git -C "$CORE_CHECKOUT" archive --format=zip --prefix=contextplay/ \

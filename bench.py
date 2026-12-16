@@ -19,7 +19,7 @@ from tempfile import TemporaryDirectory
 from urllib.request import urlopen
 from zipfile import BadZipFile, ZipFile
 
-CORE_SHA = "6a8aa809229f64531c3f832197d6ed4e62192f41"
+CORE_SHA = "9517f0076fe432a6136ee3d6f49df9649d8fa39e"
 CORE_ARCHIVE = "https://codeload.github.com/contextplay-ai/contextplay/zip"
 MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
 LOG = logging.getLogger(__name__)
