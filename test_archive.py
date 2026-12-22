@@ -1,7 +1,11 @@
 """Exercise local benchmark input checks with disposable archives."""
+from contextlib import redirect_stderr
+from io import StringIO
 from pathlib import Path
+import sys
 from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
 from zipfile import ZipFile
 
 import bench
@@ -31,3 +35,12 @@ class SourceTests(TestCase):
                     out.writestr(name, b"synthetic")
                 with self.assertRaisesRegex(ValueError, message):
                     bench.extract(archive, root)
+
+    def test_reject_output_in_missing_directory_before_work(self) -> None:
+        """Refuse an unwritable report path before downloading or building."""
+        with TemporaryDirectory() as scratch:
+            argv = ["bench.py", "--check-source", "--output", str(Path(scratch) / "missing" / "report.json")]
+            with patch.object(sys, "argv", argv), patch.object(bench, "download") as download, \
+                    redirect_stderr(StringIO()), self.assertRaises(SystemExit):
+                bench.main()
+            download.assert_not_called()

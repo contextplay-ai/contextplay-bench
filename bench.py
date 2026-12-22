@@ -126,6 +126,9 @@ def main() -> None:
         parser.error("--source-sha256 must be a lowercase SHA-256 digest")
     if args.output and (args.output.exists() or args.output.is_symlink()):
         parser.error("--output must be a new file")
+    if args.output and not args.output.parent.is_dir():
+        # Fail before the build and probes rather than discarding their results.
+        parser.error("--output must be in an existing directory")
     report: dict[str, object] = {"format": 1, "collected_at": datetime.now(timezone.utc).isoformat()}
     with TemporaryDirectory(prefix="contextplay-bench-") as directory:
         work = Path(directory)
